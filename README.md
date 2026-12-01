@@ -56,6 +56,9 @@ models.
 
 ## Use it
 
+The trained model is included at `models/banana_mobilenetv2.keras` (23 MB), so you can make predictions
+right after cloning and installing requirements. No training or dataset is needed.
+
 ```bash
 python predict.py some_banana.jpg          # CLI
 python -m app.app                           # web app on http://127.0.0.1:5000

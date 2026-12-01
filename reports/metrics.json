@@ -26,7 +26,7 @@
     "head": 22,
     "finetune": 23
   },
-  "train_seconds": 165.6,
+  "train_seconds": 182.0,
   "args": {
     "head_epochs": 30,
     "finetune_epochs": 30,

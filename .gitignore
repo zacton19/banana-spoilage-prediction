@@ -7,9 +7,6 @@ __pycache__/
 bananas/
 data/processed/
 
-# Trained weights: attach to a GitHub Release (or use Git LFS)
-models/*.keras
-
 # Local backups of the earlier PyTorch-backend run
 models/torch_backup/
 reports/torch_backup/
