@@ -1,0 +1,321 @@
+{
+  "samples": {
+    "train": 238,
+    "val": 56,
+    "test": 56
+  },
+  "test": {
+    "mae_days": 0.6235370635986328,
+    "rmse_days": 0.8477221727371216,
+    "r2": 0.8814435060037618,
+    "within_1_day": 0.8571428571428571
+  },
+  "val": {
+    "mae_days": 0.6851392984390259,
+    "rmse_days": 0.8525688648223877,
+    "r2": 0.8800955518222915,
+    "within_1_day": 0.7857142857142857
+  },
+  "baseline_predict_train_mean": {
+    "mae_days": 2.185344696044922,
+    "rmse_days": 2.466634511947632,
+    "r2": -0.003755211188261942,
+    "within_1_day": 0.14285714285714285
+  },
+  "epochs": {
+    "head": 22,
+    "finetune": 23
+  },
+  "train_seconds": 165.6,
+  "args": {
+    "head_epochs": 30,
+    "finetune_epochs": 30,
+    "finetune_layers": 40,
+    "batch_size": 16
+  },
+  "img_size": 224,
+  "max_days": 7.151,
+  "backend_trained_on": "tensorflow",
+  "test_predictions": [
+    {
+      "file": "IMG_8293_-_Copy.jpg",
+      "actual": 7.15,
+      "predicted": 7.04
+    },
+    {
+      "file": "IMG_8293.jpg",
+      "actual": 7.15,
+      "predicted": 7.04
+    },
+    {
+      "file": "IMG_8297_-_Copy.jpg",
+      "actual": 7.15,
+      "predicted": 6.186
+    },
+    {
+      "file": "IMG_8297.jpg",
+      "actual": 7.15,
+      "predicted": 6.186
+    },
+    {
+      "file": "IMG_8302_-_Copy.jpg",
+      "actual": 7.15,
+      "predicted": 6.414
+    },
+    {
+      "file": "IMG_8302.jpg",
+      "actual": 7.15,
+      "predicted": 6.414
+    },
+    {
+      "file": "IMG_8310_-_Copy.jpg",
+      "actual": 7.149,
+      "predicted": 6.388
+    },
+    {
+      "file": "IMG_8310.jpg",
+      "actual": 7.149,
+      "predicted": 6.388
+    },
+    {
+      "file": "IMG_8318_-_Copy.jpg",
+      "actual": 6.039,
+      "predicted": 3.271
+    },
+    {
+      "file": "IMG_8318.jpg",
+      "actual": 6.039,
+      "predicted": 3.271
+    },
+    {
+      "file": "IMG_8322_-_Copy.jpg",
+      "actual": 6.038,
+      "predicted": 5.863
+    },
+    {
+      "file": "IMG_8322.jpg",
+      "actual": 6.038,
+      "predicted": 5.863
+    },
+    {
+      "file": "IMG_8324_-_Copy.jpg",
+      "actual": 6.038,
+      "predicted": 6.216
+    },
+    {
+      "file": "IMG_8324.jpg",
+      "actual": 6.038,
+      "predicted": 6.216
+    },
+    {
+      "file": "IMG_8338_-_Copy.jpg",
+      "actual": 6.038,
+      "predicted": 6.091
+    },
+    {
+      "file": "IMG_8338.jpg",
+      "actual": 6.038,
+      "predicted": 6.091
+    },
+    {
+      "file": "IMG_8340_-_Copy.jpg",
+      "actual": 5.064,
+      "predicted": 5.934
+    },
+    {
+      "file": "IMG_8340.jpg",
+      "actual": 5.064,
+      "predicted": 5.934
+    },
+    {
+      "file": "IMG_8345_-_Copy.jpg",
+      "actual": 5.064,
+      "predicted": 5.223
+    },
+    {
+      "file": "IMG_8345.jpg",
+      "actual": 5.064,
+      "predicted": 5.223
+    },
+    {
+      "file": "IMG_8348_-_Copy.jpg",
+      "actual": 5.064,
+      "predicted": 4.245
+    },
+    {
+      "file": "IMG_8348.jpg",
+      "actual": 5.064,
+      "predicted": 4.245
+    },
+    {
+      "file": "IMG_8358_-_Copy.jpg",
+      "actual": 5.064,
+      "predicted": 4.728
+    },
+    {
+      "file": "IMG_8358.jpg",
+      "actual": 5.064,
+      "predicted": 4.728
+    },
+    {
+      "file": "IMG_8376_-_Copy.jpg",
+      "actual": 4.014,
+      "predicted": 4.288
+    },
+    {
+      "file": "IMG_8376.jpg",
+      "actual": 4.014,
+      "predicted": 4.288
+    },
+    {
+      "file": "IMG_8378_-_Copy.jpg",
+      "actual": 4.014,
+      "predicted": 4.369
+    },
+    {
+      "file": "IMG_8378.jpg",
+      "actual": 4.014,
+      "predicted": 4.369
+    },
+    {
+      "file": "IMG_8379_-_Copy.jpg",
+      "actual": 4.014,
+      "predicted": 4.61
+    },
+    {
+      "file": "IMG_8379.jpg",
+      "actual": 4.014,
+      "predicted": 4.61
+    },
+    {
+      "file": "IMG_8380_-_Copy.jpg",
+      "actual": 4.014,
+      "predicted": 3.739
+    },
+    {
+      "file": "IMG_8380.jpg",
+      "actual": 4.014,
+      "predicted": 3.739
+    },
+    {
+      "file": "IMG_8396_-_Copy.jpg",
+      "actual": 2.115,
+      "predicted": 0.632
+    },
+    {
+      "file": "IMG_8396.jpg",
+      "actual": 2.115,
+      "predicted": 0.632
+    },
+    {
+      "file": "IMG_8403_-_Copy.jpg",
+      "actual": 2.115,
+      "predicted": 1.673
+    },
+    {
+      "file": "IMG_8403.jpg",
+      "actual": 2.115,
+      "predicted": 1.673
+    },
+    {
+      "file": "IMG_8405_-_Copy.jpg",
+      "actual": 2.115,
+      "predicted": 2.731
+    },
+    {
+      "file": "IMG_8405.jpg",
+      "actual": 2.115,
+      "predicted": 2.731
+    },
+    {
+      "file": "IMG_8409_-_Copy.jpg",
+      "actual": 2.115,
+      "predicted": 2.927
+    },
+    {
+      "file": "IMG_8409.jpg",
+      "actual": 2.115,
+      "predicted": 2.927
+    },
+    {
+      "file": "IMG_8427_-_Copy.jpg",
+      "actual": 1.067,
+      "predicted": 1.157
+    },
+    {
+      "file": "IMG_8427.jpg",
+      "actual": 1.067,
+      "predicted": 1.157
+    },
+    {
+      "file": "IMG_8429_-_Copy.jpg",
+      "actual": 1.067,
+      "predicted": 0.381
+    },
+    {
+      "file": "IMG_8429.jpg",
+      "actual": 1.067,
+      "predicted": 0.381
+    },
+    {
+      "file": "IMG_8431_-_Copy.jpg",
+      "actual": 1.067,
+      "predicted": 0.0
+    },
+    {
+      "file": "IMG_8431.jpg",
+      "actual": 1.067,
+      "predicted": 0.0
+    },
+    {
+      "file": "IMG_8443_-_Copy.jpg",
+      "actual": 1.066,
+      "predicted": 1.013
+    },
+    {
+      "file": "IMG_8443.jpg",
+      "actual": 1.066,
+      "predicted": 1.013
+    },
+    {
+      "file": "IMG_8454_-_Copy.jpg",
+      "actual": 0.001,
+      "predicted": 0.0
+    },
+    {
+      "file": "IMG_8454.jpg",
+      "actual": 0.001,
+      "predicted": 0.0
+    },
+    {
+      "file": "IMG_8460_-_Copy.jpg",
+      "actual": 0.001,
+      "predicted": 1.46
+    },
+    {
+      "file": "IMG_8460.jpg",
+      "actual": 0.001,
+      "predicted": 1.46
+    },
+    {
+      "file": "IMG_8465_-_Copy.jpg",
+      "actual": 0.0,
+      "predicted": 0.856
+    },
+    {
+      "file": "IMG_8465.jpg",
+      "actual": 0.0,
+      "predicted": 0.856
+    },
+    {
+      "file": "IMG_8475_-_Copy.jpg",
+      "actual": 0.0,
+      "predicted": 0.466
+    },
+    {
+      "file": "IMG_8475.jpg",
+      "actual": 0.0,
+      "predicted": 0.466
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana Spoilage Predictor</title>
+<style>
+  :root { --bg:#fbf8ef; --card:#fff; --ink:#2b2a26; --muted:#77736a; --accent:#e0b400; --line:#e7e1d2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1c1b18; --card:#262521; --ink:#f1ede3; --muted:#a8a294; --line:#3a3832; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:560px; margin:48px auto; padding:0 20px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  p.sub { margin:0 0 24px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  #drop { border:2px dashed var(--line); border-radius:10px; padding:28px; text-align:center; cursor:pointer; transition:border-color .15s; }
+  #drop.over, #drop:hover { border-color:var(--accent); }
+  #drop img { max-width:100%; max-height:320px; border-radius:8px; display:block; margin:0 auto; }
+  #file { display:none; }
+  .result { margin-top:20px; display:none; }
+  .days { font-size:3rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+  .days small { font-size:1rem; font-weight:500; color:var(--muted); }
+  .bar { height:10px; border-radius:5px; margin:14px 0 6px;
+         background:linear-gradient(90deg,#6b4a1e,#a8791f 25%,#e0b400 55%,#9dbb2e); position:relative; }
+  .bar i { position:absolute; top:-4px; width:4px; height:18px; background:var(--ink); border-radius:2px; transform:translateX(-50%); transition:left .4s; }
+  .scale { display:flex; justify-content:space-between; font-size:.8rem; color:var(--muted); }
+  .meta { color:var(--muted); font-size:.85rem; margin-top:10px; }
+  .err { color:#c0392b; margin-top:14px; display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🍌 How long has this banana got?</h1>
+  <p class="sub">Upload one photo of a banana and a fine-tuned MobileNetV2 estimates how many days are left before it spoils.</p>
+
+  <div class="card">
+    <label id="drop" for="file">
+      <div id="prompt"><strong>Click to choose a photo</strong> or drag it here<br><span class="meta">JPG, PNG, WEBP or HEIC</span></div>
+    </label>
+    <input id="file" type="file" accept="image/*,.heic,.heif">
+
+    <div class="result" id="result">
+      <div class="days"><span id="days">–</span> <small>days remaining</small></div>
+      <div class="bar"><i id="marker"></i></div>
+      <div class="scale"><span>spoiled</span><span id="maxlabel">fresh</span></div>
+      <p id="verdict"></p>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+</main>
+<script>
+const MAX_DAYS = 7;
+const $ = id => document.getElementById(id);
+const drop = $("drop"), input = $("file");
+
+["dragenter","dragover"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", ev => { if (ev.dataTransfer.files[0]) handle(ev.dataTransfer.files[0]); });
+input.addEventListener("change", () => input.files[0] && handle(input.files[0]));
+
+function preview(file) {
+  const isHeic = /\.hei[cf]$/i.test(file.name);
+  drop.innerHTML = isHeic
+    ? `<div><strong>${file.name}</strong><br><span class="meta">HEIC preview not supported by browsers. Analyzing anyway.</span></div>`
+    : `<img alt="uploaded banana" src="${URL.createObjectURL(file)}">`;
+}
+
+async function handle(file) {
+  preview(file);
+  $("err").style.display = "none";
+  $("result").style.display = "block";
+  $("days").textContent = "…"; $("verdict").textContent = "Analyzing…"; $("meta").textContent = "";
+  const body = new FormData(); body.append("image", file);
+  const t0 = performance.now();
+  try {
+    const res = await fetch("/api/predict", { method: "POST", body });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    $("days").textContent = data.days_remaining.toFixed(1);
+    $("verdict").textContent = data.verdict;
+    $("marker").style.left = Math.min(100, data.days_remaining / MAX_DAYS * 100) + "%";
+    $("meta").textContent = `Model inference ${data.inference_ms} ms · round trip ${Math.round(performance.now() - t0)} ms`;
+  } catch (e) {
+    $("result").style.display = "none";
+    $("err").textContent = "Error: " + e.message; $("err").style.display = "block";
+  }
+}
+</script>
+</body>
+</html>

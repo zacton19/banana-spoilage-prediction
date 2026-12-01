@@ -1,0 +1,5 @@
+{
+  "img_size": 224,
+  "max_days": 7.151,
+  "backend_trained_on": "tensorflow"
+}

@@ -1,0 +1,56 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796101559.441906   32560 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796101560.809120   32560 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+backend=tensorflow  train=238 val=56 test=56
+I0000 00:00:1796101562.478224   32560 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+
+== Phase 1: train regression head (backbone frozen) ==
+Epoch 1/30
+15/15 - 6s - 417ms/step - loss: 1.4144 - mae: 1.8655 - val_loss: 0.7206 - val_mae: 1.1172 - learning_rate: 0.0010
+Epoch 2/30
+15/15 - 3s - 172ms/step - loss: 0.7864 - mae: 1.1936 - val_loss: 0.5661 - val_mae: 0.9419 - learning_rate: 0.0010
+Epoch 3/30
+15/15 - 3s - 175ms/step - loss: 0.6028 - mae: 1.0024 - val_loss: 0.6929 - val_mae: 1.1165 - learning_rate: 0.0010
+Epoch 4/30
+15/15 - 3s - 182ms/step - loss: 0.5954 - mae: 0.9801 - val_loss: 0.5287 - val_mae: 0.9184 - learning_rate: 0.0010
+Epoch 5/30
+15/15 - 3s - 225ms/step - loss: 0.5537 - mae: 0.9530 - val_loss: 0.5179 - val_mae: 0.9184 - learning_rate: 0.0010
+Epoch 6/30
+15/15 - 3s - 227ms/step - loss: 0.4513 - mae: 0.8253 - val_loss: 0.5100 - val_mae: 0.9036 - learning_rate: 0.0010
+Epoch 7/30
+15/15 - 5s - 312ms/step - loss: 0.4668 - mae: 0.8385 - val_loss: 0.5599 - val_mae: 0.9447 - learning_rate: 0.0010
+Epoch 8/30
+15/15 - 4s - 237ms/step - loss: 0.4089 - mae: 0.7839 - val_loss: 0.5025 - val_mae: 0.8939 - learning_rate: 0.0010
+Epoch 9/30
+15/15 - 3s - 228ms/step - loss: 0.4557 - mae: 0.8317 - val_loss: 0.5489 - val_mae: 0.9722 - learning_rate: 0.0010
+Epoch 10/30
+15/15 - 3s - 222ms/step - loss: 0.4737 - mae: 0.8435 - val_loss: 0.5023 - val_mae: 0.8885 - learning_rate: 0.0010
+Epoch 11/30
+15/15 - 5s - 309ms/step - loss: 0.3924 - mae: 0.7635 - val_loss: 0.4620 - val_mae: 0.8404 - learning_rate: 0.0010
+Epoch 12/30
+15/15 - 5s - 348ms/step - loss: 0.4328 - mae: 0.8057 - val_loss: 0.4813 - val_mae: 0.8547 - learning_rate: 0.0010
+Epoch 13/30
+15/15 - 4s - 235ms/step - loss: 0.4351 - mae: 0.8199 - val_loss: 0.4790 - val_mae: 0.8844 - learning_rate: 0.0010
+Epoch 14/30
+15/15 - 4s - 260ms/step - loss: 0.4160 - mae: 0.7869 - val_loss: 0.4221 - val_mae: 0.7943 - learning_rate: 0.0010
+Epoch 15/30
+15/15 - 3s - 231ms/step - loss: 0.4022 - mae: 0.7657 - val_loss: 0.4562 - val_mae: 0.8459 - learning_rate: 0.0010
+Epoch 16/30
+15/15 - 4s - 242ms/step - loss: 0.4031 - mae: 0.7757 - val_loss: 0.4713 - val_mae: 0.8307 - learning_rate: 0.0010
+Epoch 17/30
+15/15 - 4s - 254ms/step - loss: 0.3899 - mae: 0.7560 - val_loss: 0.5530 - val_mae: 0.9138 - learning_rate: 0.0010
+Epoch 18/30
+15/15 - 3s - 230ms/step - loss: 0.4370 - mae: 0.7840 - val_loss: 0.4852 - val_mae: 0.8852 - learning_rate: 0.0010
+Epoch 19/30
+15/15 - 3s - 233ms/step - loss: 0.3985 - mae: 0.7621 - val_loss: 0.5068 - val_mae: 0.9231 - learning_rate: 5.0000e-04
+Epoch 20/30
+15/15 - 3s - 233ms/step - loss: 0.3295 - mae: 0.6682 - val_loss: 0.5391 - val_mae: 0.9524 - learning_rate: 5.0000e-04
+Epoch 21/30
+15/15 - 3s - 219ms/step - loss: 0.3717 - mae: 0.7294 - val_loss: 0.6002 - val_mae: 1.0229 - learning_rate: 5.0000e-04
+Epoch 22/30
+15/15 - 3s - 212ms/step - loss: 0.3375 - mae: 0.7036 - val_loss: 0.5146 - val_mae: 0.9382 - learning_rate: 5.0000e-04
+
+== Phase 2: fine-tune top 40 backbone layers ==
+Epoch 1/30
